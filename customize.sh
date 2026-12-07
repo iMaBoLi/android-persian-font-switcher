@@ -59,8 +59,8 @@ for CONFLICT_ROOT in "$PFS_ADB_ROOT/modules" "$PFS_ADB_ROOT/modules_update"; do
 done
 
 case "$DEVICE_API" in
-  31|32|33|34|35|36) ;;
-  *) abort "Unsupported Android API: ${DEVICE_API:-unknown}. This release supports verified AOSP-style Android 12-16 layouts only." ;;
+  31|32|33|34|35|36|37) ;;
+  *) abort "Unsupported Android API: ${DEVICE_API:-unknown}. This release supports verified AOSP-style Android 12-17 layouts only." ;;
 esac
 
 if [ ! -f "$FONT_CONFIG" ]; then
