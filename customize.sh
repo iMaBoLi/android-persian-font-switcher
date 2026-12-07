@@ -61,7 +61,7 @@ done
 
 case "$DEVICE_API" in
   31|32|33|34|35|36|37) ;;
-  *) abort "Unsupported Android API: ${DEVICE_API:-unknown}. This release supports verified AOSP-style Android 12-17 layouts only." ;;
+  *) abort "Unsupported Android API: ${DEVICE_API:-unknown}. This release accepts API 31-37 only when the required AOSP-style font layout passes validation." ;;
 esac
 
 if [ ! -f "$FONT_CONFIG" ]; then
