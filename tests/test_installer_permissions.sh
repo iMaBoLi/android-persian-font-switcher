@@ -346,6 +346,7 @@ echo "Installer 0644-permission regression tests passed"
 # API 37 (Android 17) is accepted only when the same exact AOSP-style
 # und-Arab compact/elegant mappings and all four stock files are present.
 run_install_case android-17-api-37
+mv "$TEST_ROOT/system/etc/fonts.xml" "$TEST_ROOT/system/etc/font_fallback.xml"
 export API=37
 ANDROID_17_LOG="$SANDBOX/android-17-api-37.log"
 sh "$SANDBOX/android-17-api-37/run-customize.sh" >"$ANDROID_17_LOG" 2>&1
