@@ -4,7 +4,8 @@ LEGACY_MODULE_ID="vazirmatn_persian_fallback"
 THIRD_PARTY_MODULE_ID="Vazirmatn-Regular"
 PFS_SYSTEM_ROOT="${PFS_TEST_SYSTEM_ROOT:-/system}"
 PFS_ADB_ROOT="${PFS_TEST_ADB_ROOT:-/data/adb}"
-FONT_CONFIG="$PFS_SYSTEM_ROOT/etc/fonts.xml"
+FONT_CONFIG="$PFS_SYSTEM_ROOT/etc/font_fallback.xml"
+[ -f "$FONT_CONFIG" ] || FONT_CONFIG="$PFS_SYSTEM_ROOT/etc/fonts.xml"
 DEVICE_API="${API:-$(getprop ro.build.version.sdk 2>/dev/null)}"
 
 for REQUIRED_APPLET in awk base64 chcon chown cut flock grep mount nsenter od pidof readlink sed sha256sum sync; do
@@ -64,7 +65,7 @@ case "$DEVICE_API" in
 esac
 
 if [ ! -f "$FONT_CONFIG" ]; then
-  abort "Base Android font configuration is absent: $FONT_CONFIG"
+  abort "Base Android font configuration is absent: expected font_fallback.xml or fonts.xml under /system/etc (selected: $FONT_CONFIG)"
 fi
 
 font_config_has_family() {
