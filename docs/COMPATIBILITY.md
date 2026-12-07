@@ -16,7 +16,7 @@ The same `und-Arab` mapping appears in AOSP's tagged font configuration for [And
 Installation requires all of the following:
 
 1. API 31–37; API 37 is accepted only after the same structural checks pass.
-2. A readable `/system/etc/fonts.xml`.
+2. A readable `/system/etc/font_fallback.xml` (preferred) or `/system/etc/fonts.xml`.
 3. The required unnamed `und-Arab` families in that base configuration.
 4. All four exact names referenced by that configuration.
 5. All four corresponding files under `/system/fonts`.
