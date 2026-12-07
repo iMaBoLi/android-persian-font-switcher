@@ -124,6 +124,14 @@ for SCRIPT in "$MODPATH/customize.sh" "$MODPATH/post-fs-data.sh" "$MODPATH/servi
   }
 done
 
+# Installation only records the verified selection; nothing mountable is
+# created and nothing is staged outside the module until boot.
+[ "$(sed -n '1p' "$MODPATH/state/selected-font")" = vazirmatn ]
+grep -q '^  generation=none$' "$SUCCESS_LOG"
+[ ! -e "$MODPATH/system" ]
+[ ! -e "$MODPATH/state/install-apply.log" ]
+[ ! -e "$MODPATH/skip_mount" ]
+
 # API 37 (Android 17) is accepted only when the exact AOSP-style mappings
 # are present, including on ROMs that ship only font_fallback.xml.
 run_install_case android-17-api-37
@@ -143,15 +151,6 @@ if sh "$SANDBOX/future-api-rejected/run-customize.sh" >"$API38_LOG" 2>&1; then
   exit 1
 fi
 grep -q 'Unsupported Android API: 38' "$API38_LOG"
-
-
-# Installation only records the verified selection; nothing mountable is
-# created and nothing is staged outside the module until boot.
-[ "$(sed -n '1p' "$MODPATH/state/selected-font")" = vazirmatn ]
-grep -q '^  generation=none$' "$SUCCESS_LOG"
-[ ! -e "$MODPATH/system" ]
-[ ! -e "$MODPATH/state/install-apply.log" ]
-[ ! -e "$MODPATH/skip_mount" ]
 
 # The installer proves filename/weight membership inside the relevant family,
 # rather than accepting the same strings elsewhere in fonts.xml.
