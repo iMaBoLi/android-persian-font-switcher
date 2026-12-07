@@ -6,16 +6,16 @@ Persian Font Switcher deliberately supports a narrow, capability-checked Android
 
 | Requirement | Supported value | Why it is required |
 | --- | --- | --- |
-| Android | Android 12–16 / API 31–36 | These releases have the verified AOSP Arabic fallback layout targeted by this module. |
+| Android | Android 12–17 / API 31–37 (API 37 capability-gated) | These releases have the verified AOSP Arabic fallback layout targeted by this module. |
 | Root/module host | A working KernelSU Next installation with Manager 3.0.0 or newer | Provides the kernel/userspace root environment, module installation, the offline WebUI bridge, and persistent module configuration. Installing the Manager app alone is not sufficient. |
 | Android command set | Android userspace exposing Toybox-compatible `awk`, `base64`, fd-form nonblocking `flock`, `od`, `sha256sum`, and `sync` | Installer/runtime validation, hashing, advisory serialization, and transaction storage barriers depend on these applets. The installer checks them before making module state active. |
 | Systemless mount | None | The module ships no `system/` payload; activation is a bind inside `system_server`'s private mount namespace only. A metamodule may stay installed for other modules. |
-| Base font configuration | Readable `/system/etc/fonts.xml` with the exact unnamed `und-Arab` compact and elegant families described below | Prevents applying four filenames that are present but not actually the expected base fallback family. OEM/updatable overrides remain unsupported. |
+| Base font configuration | Readable `/system/etc/font_fallback.xml` (preferred) or `/system/etc/fonts.xml` with the exact unnamed `und-Arab` compact and elegant families described below | Prevents applying four filenames that are present but not actually the expected base fallback family. OEM/updatable overrides remain unsupported. |
 | Target files | All four exact files present under `/system/fonts` | Partial Regular/Bold or compact/elegant overlays are rejected. |
 | Conflicts | No enabled module overlaying the four Arabic files or the ROM font XML | A competing overlay changes the configuration this module patches. |
 | Restart | A reboot (recommended) or Apply now after installation and every changed selection | FontManagerService builds the font map apps receive at boot; Apply now rebuilds it and restarts SystemUI and the launcher. |
 
-The installer requires these mappings inside the relevant family blocks, including upright weight semantics:
+The installer prefers `font_fallback.xml` (the primary configuration on Android 15+) and falls back to `fonts.xml` when it is absent. The runtime redirect patches every one of these files that exists, so both modern and legacy consumers receive the same mapping. The installer requires these mappings inside the relevant family blocks, including upright weight semantics:
 
 | Family | Weight | File |
 | --- | ---: | --- |
@@ -48,7 +48,7 @@ Custom fonts must contain Regular weight 250–550, Bold weight 600 or greater, 
 
 ## Explicitly unsupported or unverified
 
-- Android API 30 and older, or API 37 and newer, until their mappings are reviewed and tested.
+- Android API 30 and older, or API 38 and newer, until their mappings are reviewed and tested. API 37 is accepted only when the device exposes the exact verified AOSP-style Arabic fallback mappings and all four target files; this is compatibility-gated, not a claim that every Android 17 ROM is supported.
 - ROMs without both exact `und-Arab` compact/elegant families, including many vendor-specific Samsung/Xiaomi layouts.
 - OEM/updatable-font overrides that supersede the verified base `/system/etc/fonts.xml` mapping.
 - Apps that parse `/system/etc/fonts.xml` themselves (for example Flutter) keep the stock fallback.

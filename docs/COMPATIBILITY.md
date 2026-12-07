@@ -2,7 +2,7 @@
 
 ## Android layout
 
-Version 0.2.0-rc1 supports Android 12–16 / API 31–36 only when the ROM uses the complete AOSP Arabic fallback layout. See [Requirements](REQUIREMENTS.md) for the normative support policy and tested-device matrix.
+Version 0.2.0-rc1 supports Android 12–17 / API 31–37 only when the complete AOSP Arabic fallback layout is present (API 37 is capability-gated and requires real-device validation) when the ROM uses the complete AOSP Arabic fallback layout. See [Requirements](REQUIREMENTS.md) for the normative support policy and tested-device matrix.
 
 | Variant | Weight | Filename |
 | --- | ---: | --- |
@@ -15,8 +15,8 @@ The same `und-Arab` mapping appears in AOSP's tagged font configuration for [And
 
 Installation requires all of the following:
 
-1. API 31–36.
-2. A readable `/system/etc/fonts.xml`.
+1. API 31–37; API 37 is accepted only after the same structural checks pass.
+2. A readable `/system/etc/font_fallback.xml` (preferred) or `/system/etc/fonts.xml`.
 3. The required unnamed `und-Arab` families in that base configuration.
 4. All four exact names referenced by that configuration.
 5. All four corresponding files under `/system/fonts`.

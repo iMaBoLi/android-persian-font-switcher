@@ -86,7 +86,7 @@ Apply stages a new generation and saves the selection. **Reboot now** is the rec
 
 The supported experience requires all of the following:
 
-- Android 12–16 / API 31–36.
+- Android 12–17 / API 31–37 (API 37 is capability-gated; the exact AOSP fallback layout must be present).
 - A working KernelSU Next installation with Manager 3.0.0+; installing the Manager app alone is not sufficient. Custom import requires Manager 3.1.0+ and a current Android System WebView.
 - The exact unnamed AOSP `und-Arab` compact/elegant families with Regular 400 and Bold 700 mappings to all four target files.
 - No mount provider is required. A metamodule such as Magic Mount-rs may stay installed for other modules; this module ships nothing for it to mount.

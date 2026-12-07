@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Added API 37 (Android 17) to the installer allowlist, while retaining strict fail-closed checks for the exact `und-Arab` compact/elegant Regular/Bold mappings and all four stock font files.
+- Added installer regression coverage proving API 37 installs against the expected AOSP-style fixture and API 38 remains rejected until reviewed.
+- Documented API 37 as capability-gated rather than claiming universal Android 17/OEM-ROM compatibility; actual-device validation is still required.
+
 ## 0.3.0
 
 - Replaced the `system/fonts` overlay with a mount-free redirect. The four Arabic fallback entries of the ROM's own `font_fallback.xml`/`fonts.xml` now point at verified copies under `/data/fonts/persian_font_switcher/gen/<N>/` (label `font_data_file`). The patched XML is bind-mounted only inside `system_server`'s private, slave mount namespace, so init, zygote, and apps never see a module mount.
