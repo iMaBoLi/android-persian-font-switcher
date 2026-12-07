@@ -116,6 +116,14 @@ grep -q '^Initial font apply output (exit 0):$' "$SUCCESS_LOG"
 grep -q '^  status=ok$' "$SUCCESS_LOG"
 grep -q '^  selected=vazirmatn$' "$SUCCESS_LOG"
 
+for SCRIPT in "$MODPATH/customize.sh" "$MODPATH/post-fs-data.sh" "$MODPATH/service.sh" \
+  "$MODPATH/boot-completed.sh" "$MODPATH/uninstall.sh" "$MODPATH/scripts/"*.sh; do
+  [ "$(stat -c '%a' "$SCRIPT")" = "755" ] || {
+    echo "Installed runtime script is not 0755: $SCRIPT" >&2
+    exit 1
+  }
+done
+
 # API 37 (Android 17) is accepted only when the exact AOSP-style mappings
 # are present, including on ROMs that ship only font_fallback.xml.
 run_install_case android-17-api-37
@@ -136,13 +144,6 @@ if sh "$SANDBOX/future-api-rejected/run-customize.sh" >"$API38_LOG" 2>&1; then
 fi
 grep -q 'Unsupported Android API: 38' "$API38_LOG"
 
-for SCRIPT in "$MODPATH/customize.sh" "$MODPATH/post-fs-data.sh" "$MODPATH/service.sh" \
-  "$MODPATH/boot-completed.sh" "$MODPATH/uninstall.sh" "$MODPATH/scripts/"*.sh; do
-  [ "$(stat -c '%a' "$SCRIPT")" = "755" ] || {
-    echo "Installed runtime script is not 0755: $SCRIPT" >&2
-    exit 1
-  }
-done
 
 # Installation only records the verified selection; nothing mountable is
 # created and nothing is staged outside the module until boot.
